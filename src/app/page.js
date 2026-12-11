@@ -1,6 +1,7 @@
 "use client"; // côté client avec hooks React
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { getUserInfo, login } from "@/lib/api";
 import mockUser from "@/lib/mockUser.json"; // données mock sans appel API
 import styles from "./page.module.css";
@@ -88,6 +89,17 @@ export default function Home() {
       {!loading && user && (
         <section>
           <h2>Bonjour {user.profile.firstName} !</h2>
+          {user.profile.profilePicture && (
+            <Image
+              src={user.profile.profilePicture}
+              alt={`Profil de ${user.profile.firstName}`}
+              width={96}
+              height={96}
+              className={styles.profilePicture}
+              unoptimized
+              loading="eager"
+            />
+          )}
           <p>Distance totale : {user.statistics.totalDistance}</p>
           <p>Séances : {user.statistics.totalSessions}</p>
           <p>Durée totale : {user.statistics.totalDuration}</p>

@@ -40,3 +40,11 @@ export function getUserInfo(token) {
     headers: { Authorization: `Bearer ${token}` },
   });
 }
+
+// récupération des séances d'activité entre deux dates
+export function getActivitySessions(startWeek, endWeek, token) {
+  const params = new URLSearchParams({ startWeek, endWeek });
+  return request(`/user-activity?${params}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}

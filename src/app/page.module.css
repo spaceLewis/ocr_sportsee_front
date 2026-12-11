@@ -29,6 +29,10 @@
   color: #c00;
 }
 
+.profilePicture {
+  height: auto;
+}
+
 .homeLink {
   text-decoration: underline;
 }
