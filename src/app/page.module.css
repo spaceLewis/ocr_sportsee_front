@@ -28,3 +28,7 @@
 .error {
   color: #c00;
 }
+
+.homeLink {
+  text-decoration: underline;
+}
