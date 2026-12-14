@@ -8,7 +8,7 @@ export default function NotFound() {
       <h1>Page introuvable</h1>
       <p>Erreur 404</p>
       <Link href={routes.home} className={styles.homeLink}>
-        Retour à l'accueil
+        Retour à l&apos;accueil
       </Link>
     </main>
   );

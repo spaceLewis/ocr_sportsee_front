@@ -1,50 +1,45 @@
-const API_URL = "http://localhost:8000/api";
 
 // pour effectuer les requêtes API
 async function request(path, options) {
-  const response = await fetch(`${API_URL}${path}`, options);
+  const response = await fetch(path, options);
+  const data = await response.json();
 
   // vérification de la réponse de l'API
   if (!response.ok) {
-    const error = new Error(
-      response.status === 401
-        ? "401 non autorisé."
-        : `Erreur API (${response.status}).`, // autres erreurs de l'API
-    );
+    const error = new Error(data.error || `Erreur API (${response.status}).`);
     error.status = response.status;
     throw error;
   }
 
-  return response.json();
+  return data;
 }
 
 // authent et récupération des infos utilisateur
 export async function login(username, password) {
-  const data = await request("/login", {
+  return request("/api/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ username, password }),
   });
+}
 
-  // vérification de la présence du jeton dans la réponse
-  if (typeof data.token !== "string" || !data.token) { 
-    throw new Error("La réponse de connexion ne contient pas de jeton.");
-  }
+// déco de l’utilisateur
+export async function logout() {
+  return request("/api/auth/logout", { method: "POST" });
+}
 
-  return data.token;
+// récupération de la session d’authentification de l’utilisateur pour vérifier s’il est connecté
+export async function getAuthSession() {
+  return request("/api/auth/session");
 }
 
 // récupération des informations utilisateur
-export function getUserInfo(token) {
-  return request("/user-info", {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+export async function getUserInfo() {
+  return request("/api/user-info");
 }
 
 // récupération des séances d'activité entre deux dates
-export function getActivitySessions(startWeek, endWeek, token) {
+export async function getActivitySessions(startWeek, endWeek) {
   const params = new URLSearchParams({ startWeek, endWeek });
-  return request(`/user-activity?${params}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  return request(`/api/user-activity?${params}`);
 }
