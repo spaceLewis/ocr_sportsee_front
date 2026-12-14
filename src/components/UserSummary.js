@@ -16,6 +16,8 @@ export default function UserSummary({ user }) {
           alt={`Profil de ${profile.firstName}`}
           width={96}
           height={96}
+          style={{ height: "auto" }}
+          loading="eager"
           unoptimized
         />
       )}

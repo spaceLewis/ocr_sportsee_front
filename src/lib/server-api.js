@@ -4,7 +4,7 @@ import mockActivity from "@/lib/mock/mockActivity.json";
 import mockLogin from "@/lib/mock/mockLogin.json";
 import mockAuthent from "@/lib/mock/mockAuthent.json";
 
-const API_URL = process.env.API_URL || "http://localhost:8000/api";
+const API_URL = process.env.API_URL;
 const USE_API = process.env.NEXT_PUBLIC_USE_API === "true";
 const debug = process.env.NEXT_PUBLIC_DEBUG === "true";
 
