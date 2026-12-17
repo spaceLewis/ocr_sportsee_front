@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import DashboardStatistics from "@/components/DashboardStatistics";
 import UserSummary from "@/components/UserSummary";
 import { getActivitySessions } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { routes } from "@/lib/routes";
 
-const START_WEEK = "2026-11-01";
-const END_WEEK = "2026-11-30";
+const START_WEEK = "2026-12-01";
+const END_WEEK = "2026-12-31";
 
 // section Dashboard si utilisateur authentifié
 export default function Dashboard() {
@@ -78,6 +79,7 @@ export default function Dashboard() {
       {isPageLoading && <p>Chargement...</p>}
       {(authError || error) && <p role="alert">{authError || error}</p>}
       {needsLogin && <Link href={routes.home}>Se connecter</Link>}
+      {isAuthenticated && <DashboardStatistics clearAuthentication={clearAuthentication} />}
       {isAuthenticated && <ul>
         {sessions.map((s) => (
           <li key={s.date}>
