@@ -1,14 +1,14 @@
 import WeekPicker from "@/components/WeekPicker";
 import { addDays, addWeeks, heartRateByDay, startOfWeek } from "@/lib/dashboard-statistics.mjs";
 
-// pour afficher la fréquence cardiaque moyenne par jour de la semaine
+// pour afficher les statistiques de fréquence cardiaque par jour de la semaine
 export default function HeartRateStatistics({ sessions, firstDay, selectedDate, onDateChange }) {
   const statistics = sessions ? heartRateByDay(sessions, firstDay) : null;
   const weekStart = startOfWeek(selectedDate);
 
   return (
     <section>
-      <h2>Fréquence cardiaque moyenne</h2>
+      <h2>Fréquence cardiaque par jour</h2>
       <div>
         <button type="button" onClick={() => onDateChange(addWeeks(weekStart, -1))}>
           Semaine précédente
@@ -24,7 +24,9 @@ export default function HeartRateStatistics({ sessions, firstDay, selectedDate, 
           <ul>
             {statistics.days.map((day) => (
               <li key={day.date}>
-                {day.date} : {day.average === null ? "Aucune séance" : `${day.average.toFixed(1)} bpm`}
+                {day.date} : {day.average === null
+                  ? "Aucune séance"
+                  : `moyenne ${day.average.toFixed(1)} bpm, min ${day.min} bpm, max ${day.max} bpm`}
               </li>
             ))}
           </ul>

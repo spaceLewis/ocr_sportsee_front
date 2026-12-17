@@ -46,19 +46,26 @@ export function distanceByWeek(sessions, firstWeek, weekCount) {
   return { weeks, total, average: total / weekCount };
 }
 
-// pour obtenir la fréquence cardiaque moyenne par jour sur une semaine donnée
+// pour calculer la fréquence cardiaque moyenne d'une liste de séances
 function averageHeartRate(sessions) {
   return sessions.length
     ? sessions.reduce((sum, session) => sum + session.heartRate.average, 0) / sessions.length
     : null;
 }
 
-// pour obtenir le bilan de la semaine en cours
+// pour obtenir les statistiques de fréquence cardiaque par jour sur une semaine donnée
 export function heartRateByDay(sessions, firstDay) {
   const days = Array.from({ length: 7 }, (_, index) => {
     const date = addDays(firstDay, index);
-    const average = averageHeartRate(sessions.filter((session) => session.date === date));
-    return { date, average };
+    const dailySessions = sessions.filter((session) => session.date === date);
+    const average = averageHeartRate(dailySessions);
+    const min = dailySessions.length
+      ? Math.min(...dailySessions.map((session) => session.heartRate.min))
+      : null;
+    const max = dailySessions.length
+      ? Math.max(...dailySessions.map((session) => session.heartRate.max))
+      : null;
+    return { date, average, min, max };
   });
   return { days, average: averageHeartRate(sessions) };
 }
