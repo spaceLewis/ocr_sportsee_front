@@ -21,16 +21,18 @@ export default function DistanceStatistics({ sessions, firstWeek, weekCount, las
         </button>
       </div>
       <WeekPicker label="Dernière semaine de la période :" value={lastWeek} onChange={onLastWeekChange} />
-      <form onSubmit={(event) => {
-        event.preventDefault();
-        onWeekCountChange(new FormData(event.currentTarget).get("weekCount"));
-      }}>
-        <label>
-          Nombre de semaines :
-          <input type="number" name="weekCount" min="1" required defaultValue={weekCount} />
-        </label>
-        <button type="submit">Appliquer</button>
-      </form>
+      <label>
+        Total des kilomètres sur les &nbsp;
+        <input
+          type="number"
+          name="weekCount"
+          min="1"
+          style={{ width: "5ch" }}
+          required
+          value={weekCount}
+          onChange={(event) => onWeekCountChange(event.currentTarget.value)}
+        /> dernières semaines de la période
+      </label>
       {statistics && (
         <>
           <ul>
