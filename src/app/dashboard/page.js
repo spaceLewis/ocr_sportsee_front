@@ -7,6 +7,7 @@ import UserSummary from "@/components/UserSummary";
 import { getActivitySessions } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { routes } from "@/lib/routes";
+import styles from "./page.module.css";
 
 const START_WEEK = "2026-12-01";
 const END_WEEK = "2026-12-31";
@@ -71,22 +72,35 @@ export default function Dashboard() {
   const needsLogin = !authLoading && !isAuthenticated;
 
   return (
-    <main>
-      <h1>Dashboard</h1>
+    <main className={styles.main}>
+      <h1 className={styles.visuallyHidden}>Dashboard</h1>
+      <section className={styles.coach}>
+        <p><span aria-hidden="true">✦</span> Posez vos questions sur votre programme, vos performances ou vos objectifs.</p>
+        <Link href={routes.coach}>Lancer une conversation</Link>
+      </section>
       {isUserLoading && <p>Chargement du profil...</p>}
       {userError && <p role="alert">{userError}</p>}
       {isAuthenticated && user && <UserSummary user={user} />}
       {isPageLoading && <p>Chargement...</p>}
       {(authError || error) && <p role="alert">{authError || error}</p>}
       {needsLogin && <Link href={routes.home}>Se connecter</Link>}
-      {isAuthenticated && <DashboardStatistics clearAuthentication={clearAuthentication} />}
-      {isAuthenticated && <ul>
-        {sessions.map((s) => (
-          <li key={s.date}>
-            {s.date} : {s.distance} km, {s.duration} min, FC moy. {s.heartRate.average} bpm, {s.caloriesBurned} kcal
-          </li>
-        ))}
-      </ul>}
+      {isAuthenticated && (
+        <>
+          <div className={styles.statistics}>
+            <DashboardStatistics clearAuthentication={clearAuthentication} />
+          </div>
+          <section className={styles.sessions}>
+            <h2>Séances</h2>
+            <ul>
+              {sessions.map((s) => (
+                <li key={s.date}>
+                  {s.date} : {s.distance} km, {s.duration} min, FC moy. {s.heartRate.average} bpm, {s.caloriesBurned} kcal
+                </li>
+              ))}
+            </ul>
+          </section>
+        </>
+      )}
     </main>
   );
 }

@@ -1,0 +1,40 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 7% 20px 5%;
+  background: #f0f1ff;
+  color: #202020;
+  color-scheme: light;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  padding: 15px 44px;
+  border-radius: 30px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.nav button {
+  padding: 0 0 0 38px;
+  border: 0;
+  border-left: 1px solid #aeb8ff;
+  background: transparent;
+  color: #1428ff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.nav a:hover,
+.nav button:hover {
+  text-decoration: underline;
+}

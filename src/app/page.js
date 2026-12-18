@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { routes } from "@/lib/routes";
@@ -42,25 +43,42 @@ export default function Home() {
   const isPageLoading = loading || authLoading || isAuthenticated;
 
   return (
-    <main className={styles.main}>
-      <h1>SportSee</h1>
-      {isPageLoading && <p>Chargement...</p>}
-      {(error || authError) && (
-        <p role="alert" className={styles.error}>{error || authError}</p>
-      )}
-      {!isPageLoading && (
-        <form onSubmit={handleLogin} className={styles.form}>
-          <h2>Connexion</h2>
-          <label htmlFor="username">Nom d’utilisateur</label>
-          <input id="username" autoComplete="username" value={username}
-            onChange={(event) => setUsername(event.target.value)} required />
-          <label htmlFor="password">Mot de passe</label>
-          <input id="password" type="password" autoComplete="current-password"
-            value={password} onChange={(event) => setPassword(event.target.value)} required />
-          <button type="submit">Se connecter</button>
-        </form>
-      )}
-      {!USE_API && <p>Mode données simulées</p>}
+    <main className={styles.loginPage}>
+      <section className={styles.loginPanel}>
+        <div className={styles.brand} aria-label="SportSee">
+          <Image src="/icons/icon_logo.png" alt="" width={14} height={16} />
+          <Image src="/icons/logo.png" alt="SportSee" width={104} height={19} />
+        </div>
+
+        <div className={styles.card}>
+          <h1>Transformez<br />vos stats en résultats</h1>
+          <h2>Se connecter</h2>
+          {isPageLoading && <p className={styles.status}>Chargement...</p>}
+          {(error || authError) && (
+            <p role="alert" className={styles.error}>{error || authError}</p>
+          )}
+          {!isPageLoading && (
+            <form onSubmit={handleLogin} className={styles.form}>
+              <label htmlFor="username">Nom d’utilisateurl</label>
+              <input id="username" autoComplete="username" value={username}
+                onChange={(event) => setUsername(event.target.value)} required />
+              <label htmlFor="password">Mot de passe</label>
+              <input id="password" type="password" autoComplete="current-password"
+                value={password} onChange={(event) => setPassword(event.target.value)} required />
+              <button type="submit">Se connecter</button>
+            </form>
+          )}
+          <p className={styles.forgotPassword}>Mot de passe oublié ?</p>
+          {!USE_API && <p className={styles.mockMode}>Mode données simulées</p>}
+        </div>
+      </section>
+
+      <div className={styles.hero}>
+        <p className={styles.tagline}>
+          Analysez vos performances en un clin d’œil,<br />
+          suivez vos progrès et atteignez vos objectifs.
+        </p>
+      </div>
     </main>
   );
 }
